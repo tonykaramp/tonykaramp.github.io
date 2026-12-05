@@ -14,7 +14,7 @@ No external scripts, fonts, cookies or trackers.
 
 ## Before publishing — fill in
 
-1. **Support email**: search for `TODO(owner)` in `index.html` and `privacy/index.html`.
+1. **Support email**: karamp.pan@gmail.com — set in `index.html` and `privacy/index.html` (search for `mailto:` to change it).
 2. **TestFlight link** (once you have one): set `TESTFLIGHT_URL` in `invite/index.html`
    and `AppLinks.testFlightLink` in the app (`MTGgameTracker/AppLinks.swift`).
 
