@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Life Vault — Magic: The Gathering life tracker</title>
+<meta name="description" content="Life Vault is a Magic: The Gathering life tracker for iPhone, iPad and Mac with game history, stats, decks and card prices.">
+<style>
+  :root { --accent: #8b5cf6; --text: #1d1d1f; --muted: #6e6e73; --bg: #ffffff; --card: #f5f5f7; }
+  @media (prefers-color-scheme: dark) {
+    :root { --text: #f5f5f7; --muted: #a1a1a6; --bg: #000000; --card: #1c1c1e; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         color: var(--text); background: var(--bg); }
+  main { max-width: 680px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font-size: 2.2em; margin: 0 0 4px; }
+  .tagline { color: var(--muted); margin: 0 0 32px; font-size: 1.1em; }
+  ul.features { list-style: none; padding: 0; margin: 0 0 32px; }
+  ul.features li { background: var(--card); border-radius: 12px; padding: 12px 16px; margin-bottom: 8px; }
+  a { color: var(--accent); }
+  footer { color: var(--muted); font-size: 0.9em; border-top: 1px solid var(--card); padding-top: 16px; margin-top: 40px; }
+  footer p { margin: 4px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Life Vault</h1>
+  <p class="tagline">A Magic: The Gathering life tracker for iPhone, iPad and Mac.</p>
+
+  <ul class="features">
+    <li>Track life, commander damage, poison and counters for 2–8 players.</li>
+    <li>Keep a history of every game with stats per player, commander and playgroup.</li>
+    <li>Manage profiles, decks, your card collection, wishlists and trades, with card prices.</li>
+    <li>Host a shared table so everyone's device shows the same game.</li>
+    <li>Add friends by @username and share the games you play together through iCloud.</li>
+    <li>Ask the optional MTG Advisor, using your own AI provider API key.</li>
+  </ul>
+
+  <p>No ads, no analytics, no tracking.</p>
+
+  <footer>
+    <p><a href="privacy/">Privacy Policy</a></p>
+    <!-- TODO(owner): add a support contact before publishing, e.g.
+         <p>Support: <a href="mailto:SUPPORT_EMAIL">SUPPORT_EMAIL</a></p> -->
+    <p>Support: contact details coming soon.</p>
+    <p>Life Vault is unofficial Fan Content. Not approved or endorsed by Wizards of the Coast.
+       Magic: The Gathering is a trademark of Wizards of the Coast LLC.</p>
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Life Vault friend invite</title>
+<style>
+  :root { --accent: #8b5cf6; --text: #1d1d1f; --muted: #6e6e73; --bg: #ffffff; --card: #f5f5f7; }
+  @media (prefers-color-scheme: dark) {
+    :root { --text: #f5f5f7; --muted: #a1a1a6; --bg: #000000; --card: #1c1c1e; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         color: var(--text); background: var(--bg); }
+  main { max-width: 480px; margin: 0 auto; padding: 56px 20px; text-align: center; }
+  .app { color: var(--muted); font-weight: 600; letter-spacing: 0.02em; margin: 0 0 24px; }
+  h1 { font-size: 1.6em; margin: 0 0 12px; overflow-wrap: anywhere; }
+  p { margin: 0 0 16px; }
+  .button { display: block; padding: 14px 20px; border-radius: 14px; font-weight: 600; text-decoration: none; margin: 12px 0; }
+  .primary { background: var(--accent); color: #fff; }
+  .secondary { background: var(--card); color: var(--accent); }
+  .note { color: var(--muted); font-size: 0.95em; }
+  [hidden] { display: none !important; }
+  footer { margin-top: 40px; font-size: 0.85em; color: var(--muted); }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <p class="app">Life Vault</p>
+
+  <div id="invite" hidden>
+    <h1 id="headline"></h1>
+    <p class="note">Add them as a friend to link their profile and share the games you play together.</p>
+    <a id="open" class="button primary" href="lifevault://friend">Open in Life Vault</a>
+    <a id="testflight" class="button secondary" href="#" hidden>Don't have the app? Get it on TestFlight</a>
+    <p id="testing" class="note" hidden>Don't have the app? Life Vault is in testing — ask your friend for an invite.</p>
+  </div>
+
+  <div id="invalid" hidden>
+    <h1>This invite link is incomplete</h1>
+    <p class="note">Ask your friend to send their Life Vault invite link again, or add them in Life Vault with their @username.</p>
+  </div>
+
+  <noscript>
+    <p class="note">Open this link on an iPhone, iPad or Mac with Life Vault installed to add your friend.</p>
+  </noscript>
+
+  <footer><a href="../privacy/">Privacy Policy</a></footer>
+</main>
+<script>
+  // Public TestFlight link. Leave empty while there is none; the page then
+  // asks the visitor to get an invite from their friend instead.
+  // Keep in sync with AppLinks.testFlightLink in the app.
+  var TESTFLIGHT_URL = "";
+
+  (function () {
+    var params = new URLSearchParams(window.location.search);
+    var username = (params.get("username") || "").trim().replace(/^@/, "");
+    var name = (params.get("name") || "").trim().slice(0, 60);
+
+    // Same rules as the app's usernames: 3–20 letters, digits, "_" or ".".
+    if (!/^[A-Za-z0-9_.]{3,20}$/.test(username)) {
+      document.getElementById("invalid").hidden = false;
+      return;
+    }
+
+    // textContent only: names are never interpreted as HTML.
+    var who = name && name.toLowerCase() !== username.toLowerCase()
+      ? name + " (@" + username + ")"
+      : "@" + username;
+    document.getElementById("headline").textContent = who + " invited you to Life Vault";
+    document.title = who + " invited you to Life Vault";
+
+    var appLink = "lifevault://friend?username=" + encodeURIComponent(username)
+      + "&name=" + encodeURIComponent(name || username);
+    document.getElementById("open").setAttribute("href", appLink);
+
+    if (/^https:\/\//.test(TESTFLIGHT_URL)) {
+      var testflight = document.getElementById("testflight");
+      testflight.setAttribute("href", TESTFLIGHT_URL);
+      testflight.hidden = false;
+    } else {
+      document.getElementById("testing").hidden = false;
+    }
+    document.getElementById("invite").hidden = false;
+  })();
+</script>
+</body>
+</html>

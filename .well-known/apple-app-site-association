@@ -1,0 +1,16 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appIDs": ["L6X8S64B7U.Adonis.MTGgameTracker"],
+        "components": [
+          { "/": "/invite", "comment": "Friend invite landing page" },
+          { "/": "/invite/*", "comment": "Friend invite landing page" }
+        ],
+        "appID": "L6X8S64B7U.Adonis.MTGgameTracker",
+        "paths": ["/invite", "/invite/*"]
+      }
+    ]
+  }
+}
